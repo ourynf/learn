@@ -1,128 +1,583 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
+
 <head>
-    <title>Website Profil Diri</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Profile</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+
+            background: linear-gradient(
+                -45deg,
+                #F5EBDD,
+                #DCC8B3,
+                #EFE0D0,
+                #CBB39D
+            );
+
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+
+            margin: 0;
+            padding: 50px 15px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #6D5548;
+        }
+
+        /* BACKGROUND BERGERAK */
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* GELEMBUNG DEKORASI */
+
+        .bubble {
+            position: fixed;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 0;
+        }
+
+        .bubble:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            left: 10%;
+            animation-duration: 12s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 35px;
+            height: 35px;
+            left: 30%;
+            animation-duration: 16s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            left: 75%;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 45px;
+            height: 45px;
+            left: 90%;
+            animation-duration: 18s;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* KARTU UTAMA */
+
+        .container {
+            position: relative;
+            z-index: 1;
+
+            background: rgba(255, 253, 248, 0.88);
+            backdrop-filter: blur(10px);
+
+            width: 90%;
+            max-width: 650px;
+
+            margin: auto;
+            padding: 40px 35px;
+
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.7);
+
+            box-shadow: 0 15px 45px rgba(91, 64, 45, 0.18);
+
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* JUDUL */
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #795548;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #8D6E63;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: #795548;
+            font-size: 22px;
+            margin-top: 35px;
+        }
+
+        .subtitle {
+            color: #A1887F;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* FOTO PROFIL */
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+
+            border-radius: 50%;
+            border: 6px solid #E6D5C3;
+
+            display: block;
+            margin: 25px auto;
+
+            box-shadow: 0 8px 20px rgba(91,64,45,0.2);
+
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.08) rotate(5deg);
+        }
+
+        /* PARAGRAF */
+
+        p {
+            color: #6D5548;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .intro {
+            text-align: justify;
+            background: #F8F1E8;
+            padding: 20px;
+            border-radius: 18px;
+        }
+
+        /* INFORMASI DIRI */
+
+        .info-box {
+            background: #F8F1E8;
+            border-radius: 18px;
+            padding: 15px;
+            margin: 12px 0;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            background: #EFE0D0;
+        }
+
+        .info-box p {
+            margin: 7px 0;
+        }
+
+        /* FAVORIT */
+
+        .favorite {
+            display: inline-block;
+            background: #E9D9C8;
+            color: #795548;
+
+            padding: 10px 18px;
+            margin: 6px;
+
+            border-radius: 25px;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .favorite:hover {
+            background: #A1887F;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* GARIS PEMBATAS */
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #E6D5C3;
+            margin: 30px 0;
+        }
+
+        /* TOMBOL */
+
+        button {
+            background: #8D6E63;
+            color: white;
+
+            border: none;
+            padding: 14px 30px;
+
+            border-radius: 30px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+
+            cursor: pointer;
+            margin-top: 25px;
+
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(91,64,45,0.2);
+        }
+
+        button:hover {
+            background: #5D4037;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(91,64,45,0.3);
+        }
+
+        .gallery-button {
+            background-color: #BCA18A;
+            margin-left: 8px;
+        }
+
+        /* HALAMAN GALERI */
+
+        #galeri {
+            display: none;
+            margin-top: 30px;
+            padding: 35px;
+            background: rgba(255, 253, 248, 0.94);
+            border-radius: 30px;
+            animation: fadeIn 0.7s ease;
+        }
+
+        #galeri h1 {
+            font-size: 30px;
+        }
+
+        /* SUSUNAN FOTO */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* FOTO GALERI */
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+
+            border-radius: 15px;
+            margin: 0;
+
+            border: 3px solid #E6D5C3;
+
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(91,64,45,0.12);
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+        }
+
+        /* TOMBOL KEMBALI */
+
+        .back-button {
+            background: #795548;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #A1887F;
+        }
+
+        /* TAMPILAN HP */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            .intro {
+                text-align: left;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .gallery-grid img {
+                height: 140px;
+            }
+
+            #galeri {
+                padding: 25px 18px;
+            }
+
+            .gallery-button {
+                margin-left: 0;
+            }
+        }
+
+        /* AKSESIBILITAS */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #EDE3D5;
-        background-image: linear-gradient(
-            135deg,
-            #F5EBDD,
-            #DCC8B3
-        );
-        text-align: center;
-        margin: 0;
-        padding: 30px 0;
-        min-height: 100vh;
-    }
+    <!-- DEKORASI BACKGROUND -->
 
-    .container {
-        background-color: #FFFDF8;
-        width: 70%;
-        max-width: 600px;
-        margin: 30px auto;
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 8px 25px rgba(91, 64, 45, 0.15);
-    }
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
 
-    h1 {
-        color: #795548;
-    }
 
-    h2 {
-        color: #8D6E63;
-    }
+    <!-- HALAMAN PROFIL -->
 
-    h3 {
-        color: #A1887F;
-    }
+    <div class="container" id="profil">
 
-    p {
-        color: #6D5548;
-        font-size: 16px;
-        line-height: 1.6;
-    }
+        <p class="subtitle">✦ MY PERSONAL WEBSITE ✦</p>
 
-    img {
-        width: 150px;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 50%;
-        border: 5px solid #E6D5C3;
-        display: block;
-        margin: 20px auto;
-    }
+        <h1>Welcome to My Profile!</h1>
 
-    button {
-        background-color: #8D6E63;
-        color: white;
-        border: none;
-        padding: 12px 25px;
-        border-radius: 25px;
-        cursor: pointer;
-        font-size: 15px;
-    }
+        <img class="profile-img" src="fotoku.jpeg" alt="Foto Profil Nadin">
 
-    button:hover {
-        background-color: #5D4037;
-    }
-</style>
+        <h2>Hayy, aku Nadin! ♡</h2>
 
-    <h1>Welcome to My Profil!</h1>
+        <p class="intro">
+            Hi everyone, let me introduce myself!
 
-    <img src="fotoku.jpeg" alt="Foto Profil">
-     <style>
-    img {
-        width: 150px;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 50%;
-        display: block;
-        margin: 20px auto;
-    }
-</style>
+            Kenalin, nama aku Oriana Nadin Fadhilah.
+            I was born in Purbalingga on June 21, 2007,
+            dan aku anak kedua dari tiga bersaudara.
 
-    <h2>Halo, Saya Nadin!</h2>
+            Soal panggilan, kalian bebas banget mau manggil
+            aku Orin, Nadin, Ocin, atau Oriana —
+            literally up to you guys!
 
-    <p>
-        Hi everyone, let me introduce myself! Kenalin, 
-        nama aku Oriana Nadin Fadhilah. I was born in Purbalingga 
-        on June 21, 2007, dan aku anak kedua dari tiga bersaudara. 
-        Soal panggilan, kalian bebas banget mau manggil aku Orin, 
-        Nadin, Ocin, atau Oriana—literally up to you guys! 
-        Untuk cita-cita, nggak usah muluk-muluk tapi realistis ><
-        I just want to be rich!
-    </p>
+            Untuk cita-cita, nggak usah muluk-muluk
+            tapi realistis ><
 
-    <h3>Tentang Saya</h3>
+            I just want to be rich!
+        </p>
 
-        <p>Nama: Nadin</p>
-        <p>Status: Siswa</p>
-        <p>Hobi: Ngejailin adik aku</p>
+        <hr>
 
-        <h3>My Favorite Things</h3>
+        <h3>♡ About Me ♡</h3>
 
-        <p>♡ Music</p>
-        <p>♡ Jajan</p>
-        <p>♡ Tidur</p>
+        <div class="info-box">
+
+            <p><b>Nama:</b> Oriana Nadin Fadhilah</p>
+
+            <p><b>Status:</b> Siswa</p>
+
+            <p><b>Hobi:</b> Ngejailin adik aku</p>
+
+        </div>
+
+        <h3>♡ My Favorite Things ♡</h3>
+
+        <div>
+            <span class="favorite">♫ Music</span>
+            <span class="favorite">♡ Jajan</span>
+            <span class="favorite">☁ Tidur</span>
+        </div>
+
+        <hr>
+
+        <h3>Thank You for Visiting!</h3>
+
+        <p>
+            Thank you for taking the time to visit
+            my little website. Have a lovely day! ♡
+        </p>
 
         <button onclick="tampilkanPesan()">
-            Klik Saya!
+            Click Me! ♡
         </button>
+
+        <button class="gallery-button" onclick="bukaGaleri()">
+            My High School Memories ♡
+        </button>
+
+        <footer>
+            Made with ♡ by Nadin | 2024
+        </footer>
 
     </div>
 
+
+    <!-- HALAMAN GALERI SMA -->
+
+    <div class="container" id="galeri">
+
+        <p class="subtitle">✦ MY SWEET MEMORIES ✦</p>
+
+        <h1>My High School Memories ♡</h1>
+
+        <p>
+            A little collection of my favorite moments
+            during high school.
+        </p>
+
+        <div class="gallery-grid">
+
+            <img src="sma1.jpg" alt="Memory 1">
+
+            <img src="sma2.jpg" alt="Memory 2">
+
+            <img src="sma3.jpg" alt="Memory 3">
+
+            <img src="sma4.jpg" alt="Memory 4">
+
+        </div>
+
+        <h3>♡ Forever in My Memories ♡</h3>
+
+        <p>
+            High school may be over someday,
+            but the memories will always stay.
+        </p>
+
+        <button class="back-button" onclick="tutupGaleri()">
+            Back to My Profile ♡
+        </button>
+
+        <footer>
+            Made with ♡ by Nadin
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
     <script>
+
+        // TOMBOL PESAN
+
         function tampilkanPesan() {
-            alert("Hai! Terima kasih sudah mengunjungi website saya ♡");
+
+            alert(
+                "Hiii! ♡ Thank you for visiting my website. Have a wonderful day!"
+            );
+
         }
+
+
+
+        function bukaGaleri() {
+
+            document.getElementById("profil").style.display = "none";
+
+            document.getElementById("galeri").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        function tutupGaleri() {
+
+            document.getElementById("galeri").style.display = "none";
+
+            document.getElementById("profil").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }
+
     </script>
 
 </body>
